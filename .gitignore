@@ -1,0 +1,23 @@
+.DS_Store
+*.zip
+
+# WordPress core (download separately via wordpress.org)
+/wp-admin/
+/wp-includes/
+/wp-*.php
+!wp-config-sample-coalition.php
+/xmlrpc.php
+/license.txt
+/readme.html
+
+# Default themes
+/wp-content/themes/twenty*/
+
+# Plugins & uploads (install via WP admin)
+/wp-content/plugins/
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/upgrade/
+
+# Config with secrets
+wp-config.php

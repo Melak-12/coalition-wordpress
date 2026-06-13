@@ -1,0 +1,516 @@
+/*
+Theme Name: Coalition Theme
+Theme URI: https://coalitiontechnologies.com/
+Author: Coalition Technologies Skills Test
+Author URI: https://coalitiontechnologies.com/
+Description: Custom WordPress theme for the Coalition Technologies skills test. Converts the CT_SkillTest PSD design into a responsive, mobile-friendly template.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: coalitiontheme
+Tags: custom-menu, custom-logo, featured-images, threaded-comments, translation-ready, one-column, two-columns
+
+Coalition Theme is based on Underscores https://underscores.me/, (C) 2012-2024 Automattic, Inc.
+*/
+
+/*--------------------------------------------------------------
+# Normalize & Base
+--------------------------------------------------------------*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  line-height: 1.15;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Ubuntu", Arial, sans-serif;
+  font-size: 14px;
+  color: #313131;
+  background: #fff;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: #ff6200;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #c13700;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 978px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.screen-reader-text {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  word-wrap: normal !important;
+}
+
+/*--------------------------------------------------------------
+# Top Bar
+--------------------------------------------------------------*/
+.topbar {
+  background: #ff6200;
+  height: 34px;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  line-height: 34px;
+  font-size: 1.12em;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.topbar__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 34px;
+}
+
+.topbar__left,
+.topbar__right {
+  padding: 0 5px;
+}
+
+.topbar__right {
+  text-align: right;
+}
+
+.topbar a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.topbar a:hover {
+  color: #fff;
+  opacity: 0.85;
+}
+
+.topbar .brown {
+  color: #c13700;
+  margin-right: 10px;
+}
+
+/*--------------------------------------------------------------
+# Header & Branding
+--------------------------------------------------------------*/
+.site-header {
+  background: #f9f9f9;
+}
+
+.site-branding {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 110px;
+  padding: 10px 0;
+}
+
+.site-branding__logo img,
+.custom-logo {
+  max-height: 90px;
+  width: auto;
+}
+
+.site-title {
+  margin: 0;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 52px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.site-title a {
+  color: #313131;
+  text-decoration: none;
+}
+
+.site-title a:hover {
+  color: #ff6200;
+}
+
+/* Navigation */
+.main-navigation {
+  display: flex;
+  align-items: center;
+}
+
+.main-navigation ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.main-navigation li {
+  position: relative;
+}
+
+.main-navigation a {
+  display: block;
+  padding: 10px 18px;
+  font-family: "Open Sans", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #313131;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.main-navigation a:hover,
+.main-navigation .current-menu-item > a,
+.main-navigation .current_page_item > a {
+  color: #ff6200;
+}
+
+.menu-toggle {
+  display: none;
+  background: #ff6200;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/*--------------------------------------------------------------
+# Breadcrumbs
+--------------------------------------------------------------*/
+.breadcrumbs {
+  padding: 20px 5px 0;
+  font-size: 15px;
+  font-family: "Ubuntu", Arial, sans-serif;
+  font-weight: 700;
+}
+
+.breadcrumbs a {
+  font-weight: 300;
+  color: #979797;
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: #ff6200;
+}
+
+.breadcrumbs .sep {
+  font-size: 22px;
+  color: #979797;
+  margin: 0 6px;
+  position: relative;
+  bottom: -2px;
+}
+
+/*--------------------------------------------------------------
+# Main Content
+--------------------------------------------------------------*/
+.site-main {
+  padding: 0 5px 40px;
+}
+
+.entry-title,
+.page-title {
+  font-size: 26px;
+  color: #ff6200;
+  margin: 28px 0 16px;
+  font-family: "Ubuntu", Arial, sans-serif;
+  font-weight: 700;
+}
+
+.entry-content,
+.page-content {
+  font-family: "Ubuntu", Arial, sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  color: #979797;
+  line-height: 1.6;
+}
+
+.entry-content p,
+.page-content p {
+  margin: 0 3px 12px;
+}
+
+.entry-content h2,
+.page-content h2 {
+  color: #ff6200;
+  font-size: 1.45em;
+  text-transform: uppercase;
+  margin: 17px 2px 8px;
+  padding-bottom: 2px;
+  font-family: "Open Sans", Arial, sans-serif;
+  font-weight: 700;
+}
+
+/*--------------------------------------------------------------
+# Contact Widgets Layout
+--------------------------------------------------------------*/
+.contact-widgets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.contact-widgets .widget {
+  flex: 1;
+  min-width: 280px;
+  margin: 5px;
+  font-family: "Open Sans", Arial, sans-serif;
+}
+
+.contact-widgets .widget-title {
+  color: #ff6200;
+  margin: 17px 2px 0;
+  padding-bottom: 2px;
+  text-transform: uppercase;
+  font-size: 1.45em;
+  font-weight: 700;
+}
+
+.contact-widgets .textwidget {
+  border-top: 6px solid #444;
+  margin: 2px 4px;
+  padding-top: 11px;
+  font-family: "Ubuntu", Arial, sans-serif;
+  font-weight: 300;
+}
+
+.contact-widgets .textwidget p {
+  margin: 6px 0 3px;
+  color: #979797;
+}
+
+.contact-widgets .widget-area--left {
+  flex: 1 1 45%;
+}
+
+.contact-widgets .widget-area--right {
+  flex: 1 1 44%;
+}
+
+/*--------------------------------------------------------------
+# Contact Info & Social Links
+--------------------------------------------------------------*/
+.contact-info-block h3 {
+  color: #ff6200;
+  font-size: 1.45em;
+  text-transform: uppercase;
+  margin: 17px 2px 8px;
+  font-family: "Open Sans", Arial, sans-serif;
+}
+
+.contact-info-block .info-body {
+  border-top: 6px solid #444;
+  padding-top: 11px;
+  margin: 2px 4px;
+}
+
+.contact-info-block p {
+  margin: 6px 0 3px;
+  color: #979797;
+  font-weight: 300;
+}
+
+.social-links {
+  display: flex;
+  gap: 6px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: #d0d0d0;
+  color: #fff;
+  text-align: center;
+  font-size: 16px;
+  transition: background 0.2s ease;
+}
+
+.social-links a:hover {
+  background: #363636;
+  color: #fff;
+}
+
+/*--------------------------------------------------------------
+# Contact Form 7
+--------------------------------------------------------------*/
+.wpcf7-form {
+  margin-top: 10px;
+}
+
+.wpcf7-form-control-wrap {
+  position: relative;
+  display: block;
+  margin: 10px 0;
+}
+
+.wpcf7 input[type="text"],
+.wpcf7 input[type="email"],
+.wpcf7 input[type="tel"],
+.wpcf7 textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  font-family: "Ubuntu", Arial, sans-serif;
+  font-size: 14px;
+  color: #313131;
+}
+
+.wpcf7 textarea {
+  height: 109px;
+  resize: vertical;
+}
+
+.wpcf7 .form-row-half {
+  display: flex;
+  gap: 10px;
+}
+
+.wpcf7 .form-row-half .wpcf7-form-control-wrap {
+  flex: 1;
+}
+
+.wpcf7 input[type="submit"] {
+  background: #ff6200;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  font-family: "Open Sans", Arial, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.wpcf7 input[type="submit"]:hover {
+  background: #c13700;
+}
+
+/*--------------------------------------------------------------
+# Footer
+--------------------------------------------------------------*/
+.site-footer {
+  background: #313131;
+  color: #979797;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 13px;
+}
+
+.site-footer a {
+  color: #ff6200;
+}
+
+/*--------------------------------------------------------------
+# Responsive
+--------------------------------------------------------------*/
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-navigation ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: #f9f9f9;
+    border-top: 1px solid #eee;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .main-navigation.toggled ul {
+    display: flex;
+  }
+
+  .main-navigation {
+    position: relative;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .site-branding {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .site-title {
+    font-size: 36px;
+  }
+
+  .topbar__inner {
+    flex-direction: column;
+    height: auto;
+    padding: 4px 0;
+  }
+
+  .topbar {
+    height: auto;
+    line-height: 1.6;
+    padding: 4px 0;
+  }
+
+  .contact-widgets {
+    flex-direction: column;
+  }
+
+  .wpcf7 .form-row-half {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .site-title {
+    font-size: 28px;
+  }
+}
